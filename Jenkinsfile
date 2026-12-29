@@ -29,6 +29,11 @@ pipeline{
                 sh 'mvn package'
             }
         }
+        stage('archive-artifact'){
+            steps{
+                archiveaArtifacts artifacts: 'target/*.war'
+            }
+        }
         
     }
 }
