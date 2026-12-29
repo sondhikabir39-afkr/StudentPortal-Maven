@@ -8,6 +8,7 @@ pipeline{
             }
         }
     }
+}
                 
 // pipeline {
 //     agent any
