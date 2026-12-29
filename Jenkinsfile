@@ -31,7 +31,7 @@ pipeline{
         }
         stage('archive-artifacts'){
             steps{
-                archiveaArtifacts artifacts: 'target/*.war', fingerprint:true
+                archiveArtifacts artifacts: 'target/*.war', fingerprint:true
             }
         }
         
