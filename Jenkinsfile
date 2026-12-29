@@ -29,9 +29,9 @@ pipeline{
                 sh 'mvn package'
             }
         }
-        stage('archive-artifact'){
+        stage('archive-artifacts'){
             steps{
-                archiveaArtifacts artifacts: 'target/*.war'
+                archiveaArtifacts artifacts: 'target/*.war', fingerprint:true
             }
         }
         
