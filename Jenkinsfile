@@ -42,21 +42,21 @@ pipeline {
         archiveArtifacts artifacts: 'target/*.war', fingerprint: true
     }
 }
-        stage('Deploy to Tomcat') {
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'tomcat-deploy',
-            usernameVariable: 'TOMCAT_USER',
-            passwordVariable: 'TOMCAT_PASS'
-        )]) {
-            sh '''
-                curl --fail --show-error \
-                  --user "$TOMCAT_USER:$TOMCAT_PASS" \
-                  --upload-file target/StudentPortal-1.0.war \
-                  "http://172.31.8.77:8080/manager/text/deploy?path=/StudentPortal&update=true"
-            '''
-        }
-    }
-}
+//         stage('Deploy to Tomcat') {
+//     steps {
+//         withCredentials([usernamePassword(
+//             credentialsId: 'tomcat-deploy',
+//             usernameVariable: 'TOMCAT_USER',
+//             passwordVariable: 'TOMCAT_PASS'
+//         )]) {
+//             sh '''
+//                 curl --fail --show-error \
+//                   --user "$TOMCAT_USER:$TOMCAT_PASS" \
+//                   --upload-file target/StudentPortal-1.0.war \
+//                   "http://172.31.8.77:8080/manager/text/deploy?path=/StudentPortal&update=true"
+//             '''
+//         }
+//     }
+// }
     }
 }
