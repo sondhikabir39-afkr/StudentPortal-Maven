@@ -13,7 +13,13 @@ pipeline{
                     steps{
                         sh 'mvn clean compile'
                     }
-                }
+                 }
+        stage('testing'){
+            steps{
+                sh 'mvn test'
+            }
+        }
+        
     }
 }
 // pipeline {
