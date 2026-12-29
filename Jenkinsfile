@@ -4,7 +4,7 @@ pipeline{
     stages{
         stage('checkout'){
             steps{
-                git 'https://github.com/sondhikabir39-afkr/StudentPortal-Maven.git'
+                echo 'take the code'
             }
         }
     }
