@@ -1,47 +1,57 @@
-
-pipeline {
+pipeline{
     agent any
 
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Source code fetched from GitHub'
+    stages{
+        stage('checkout'){
+            steps{
+                git 'https://github.com/sondhikabir39-afkr/StudentPortal-Maven.git'
             }
-        }
-
-        stage('Build') {
-            steps {
-                sh 'mvn clean compile'
-            }
-        }
-
-     stage('Test') {
-       steps {
-        sh 'mvn test'
-    }
-       post {
-          always {
-            junit 'target/surefire-reports/*.xml'
         }
     }
-}
+                
+// pipeline {
+//     agent any
 
-        stage('Package WAR') {
-            steps {
-                sh 'mvn package -DskipTests'
-            }
-        }
+//     stages {
+//         stage('Checkout') {
+//             steps {
+//                 echo 'Source code fetched from GitHub'
+//             }
+//         }
 
-        stage('Verify WAR') {
-            steps {
-                sh 'ls -lh target/*.war'
-            }
-        }
-        stage('Archive Artifact') {
-    steps {
-        archiveArtifacts artifacts: 'target/*.war', fingerprint: true
-    }
-}
+//         stage('Build') {
+//             steps {
+//                 sh 'mvn clean compile'
+//             }
+//         }
+
+//      stage('Test') {
+//        steps {
+//         sh 'mvn test'
+//     }
+//        post {
+//           always {
+//             junit 'target/surefire-reports/*.xml'
+//         }
+//     }
+// }
+
+//         stage('Package WAR') {
+//             steps {
+//                 sh 'mvn package -DskipTests'
+//             }
+//         }
+
+//         stage('Verify WAR') {
+//             steps {
+//                 sh 'ls -lh target/*.war'
+//             }
+//         }
+//         stage('Archive Artifact') {
+//     steps {
+//         archiveArtifacts artifacts: 'target/*.war', fingerprint: true
+//     }
+// }
 //         stage('Deploy to Tomcat') {
 //     steps {
 //         withCredentials([usernamePassword(
