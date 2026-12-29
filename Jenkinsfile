@@ -7,9 +7,15 @@ pipeline{
                 echo 'take the code'
             }
         }
+    
+
+                stage('build'){
+                    steps{
+                        sh 'mvn clean compile'
+                    }
+                }
     }
 }
-                
 // pipeline {
 //     agent any
 
