@@ -38,8 +38,8 @@ pipeline{
             steps{
                 withCredentials([usernamePassword(
                     credentialsId:'deployment',
-                    usernameVariable: 'Tomcat_User',
-                    passwordVariable:'Tomcat_Pass'
+                    usernameVariable: 'TOMCAT_USER',
+                    passwordVariable:'TOMCAT_PASS'
                     )])
                 {
                                  sh '''
