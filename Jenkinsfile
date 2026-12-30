@@ -36,7 +36,7 @@ pipeline{
         }
         stage('tomcat deployment'){
             steps{
-                withCredentials([usernamepassword(
+                withCredentials([usernamePassword(
                     credentialsId:'deployment',
                     usernameVariable: 'Tomcat_User',
                     passwordVariable:'Tomcat_Pass'
